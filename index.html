@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Calculator Hub | Richard Reynolds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-accent {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 100px 40px 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35em;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #cbd5e1;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #60a5fa;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1280px;
+            margin: -60px auto 0;
+            padding: 0 40px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-description {
+            font-size: 1.1em;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .calculator-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+        }
+
+        .calculator-card h2 {
+            color: #1a1a1a;
+            font-size: 1.5em;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .calculator-card p {
+            color: #64748b;
+            font-size: 1em;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .calculator-tag {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .card-footer svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .calculator-card:hover .card-footer svg {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 60px 40px 40px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            font-size: 1em;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 40px 0 30px;
+        }
+
+        .footer-bottom {
+            font-size: 0.9em;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .calculators-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 60px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1em;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2em;
+            }
+
+            .container {
+                padding: 0 20px 60px;
+                margin-top: -40px;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+
+            .calculators-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .calculator-card {
+                padding: 30px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculator-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .calculator-card:nth-child(1) { animation-delay: 0.1s; }
+        .calculator-card:nth-child(2) { animation-delay: 0.2s; }
+        .calculator-card:nth-child(3) { animation-delay: 0.3s; }
+        .calculator-card:nth-child(4) { animation-delay: 0.4s; }
+        .calculator-card:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-accent">RR</span> Real Estate
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Professional Real Estate Calculators</h1>
+            <p class="hero-subtitle">Powerful financial tools for investors, agents, and homebuyers. Make data-driven decisions with confidence.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Calculators</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free to Use</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="calculators-grid">
+            <!-- Maine Mortgage Calculator -->
+            <a href="https://richardreynoldsre.github.io/Maine-Mortgage-Calculator/" class="calculator-card">
+                <div class="card-icon">🏠</div>
+                <h2>Maine Mortgage Calculator</h2>
+                <p>Calculate your monthly mortgage payments including principal, interest, taxes, and insurance. Features an interactive amortization schedule, payment breakdown charts, and PMI/MIP calculations.</p>
+                <div class="tags-container">
+                    <span class="calculator-tag">Homebuyers</span>
+                    <span class="calculator-tag">Refinancing</span>
+                    <span class="calculator-tag">Amortization</span>
+                </div>
+                <div class="card-footer">
+                    <span>Open Calculator</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Rental Investment Calculator -->
+            <a href="https://richardreynoldsre.github.io/Rental-Investment-Calculator/" class="calculator-card">
+                <div class="card-icon">💰</div>
+                <h2>Rental Investment Calculator</h2>
+                <p>Comprehensive rental property analysis with ROI calculations, cash flow projections, and key investment metrics. Includes vacancy rates, property management fees, and operating expenses.</p>
+                <div class="tags-container">
+                    <span class="calculator-tag">Investors</span>
+                    <span class="calculator-tag">Cash Flow</span>
+                    <span class="calculator-tag">ROI Analysis</span>
+                </div>
+                <div class="card-footer">
+                    <span>Open Calculator</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Hard Money Loan Calculator -->
+            <a href="https://richardreynoldsre.github.io/Hard-Money-Loan-Calculator/" class="calculator-card">
+                <div class="card-icon">🔨</div>
+                <h2>Hard Money Loan Calculator</h2>
+                <p>Complete fix & flip analysis tool with detailed cost breakdowns, profit projections, and professional underwriting reports. Calculate ROI, carrying costs, and total investment needed for rehab projects.</p>
+                <div class="tags-container">
+                    <span class="calculator-tag">Fix & Flip</span>
+                    <span class="calculator-tag">Hard Money</span>
+                    <span class="calculator-tag">Rehab</span>
+                </div>
+                <div class="card-footer">
+                    <span>Open Calculator</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- DSCR Calculator -->
+            <a href="https://richardreynoldsre.github.io/DSCR-Calculator/" class="calculator-card">
+                <div class="card-icon">📊</div>
+                <h2>DSCR Calculator</h2>
+                <p>Calculate Debt Service Coverage Ratio for rental properties. Determine if your property's income can adequately cover debt obligations and meets lender requirements for investment property financing.</p>
+                <div class="tags-container">
+                    <span class="calculator-tag">Investors</span>
+                    <span class="calculator-tag">Financing</span>
+                    <span class="calculator-tag">Lender Requirements</span>
+                </div>
+                <div class="card-footer">
+                    <span>Open Calculator</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- FHA Self-Sufficiency Calculator -->
+            <a href="https://richardreynoldsre.github.io/FHA-Self-Sufficiency-Calculator/" class="calculator-card">
+                <div class="card-icon">🏢</div>
+                <h2>FHA Self-Sufficiency Calculator</h2>
+                <p>Calculate how rental income from a 3-4 unit property can offset your housing expenses under FHA guidelines. See how 75% of rental income reduces your debt-to-income ratio for qualification.</p>
+                <div class="tags-container">
+                    <span class="calculator-tag">FHA Loans</span>
+                    <span class="calculator-tag">Multi-Unit</span>
+                    <span class="calculator-tag">House Hacking</span>
+                </div>
+                <div class="card-footer">
+                    <span>Open Calculator</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">Richard Reynolds Real Estate</div>
+            <p class="footer-description">
+                Professional real estate calculation tools designed for investors, agents, and homebuyers. 
+                All calculators are provided for educational and informational purposes only.
+            </p>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Richard Reynolds Real Estate. All rights reserved.</p>
+                <p style="margin-top: 10px; opacity: 0.8;">Always consult with qualified financial and legal professionals before making investment decisions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Automatically update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
